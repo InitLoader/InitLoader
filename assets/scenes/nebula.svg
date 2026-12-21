@@ -2,9 +2,9 @@
   <defs>
     <style>
       .gas,.wisps,.eddy {transform-origin:164px 157px}
-      .gas {animation:drift 36s ease-in-out -18s infinite alternate}
-      .wisps {animation:curl 24s ease-in-out -12s infinite alternate}
-      .eddy {animation:lift 24s ease-in-out infinite alternate}
+      .gas {animation:drift 12s ease-in-out -6s infinite alternate}
+      .wisps {animation:curl 8s ease-in-out -4s infinite alternate}
+      .eddy {animation:lift 8s ease-in-out infinite alternate}
       @keyframes drift {
         from {transform:translate(-21px,9px) rotate(-2.4deg)}
         to {transform:translate(21px,-9px) rotate(2.4deg)}

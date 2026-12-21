@@ -27,10 +27,32 @@
         51% {opacity:0;transform:scaleX(-1)}
         61%,100% {opacity:1;transform:scaleX(-1)}
       }
+      .gas,.wisps {transform-origin:560px 204px}
+      .gas {animation:drift 18s ease-in-out -9s infinite alternate}
+      .wisps {animation:curl 12s ease-in-out -6s infinite alternate}
+      .eddy {animation:lift 12s ease-in-out infinite alternate}
+      @keyframes drift {
+        from {transform:translate(-29px,10px) rotate(-1.65deg)}
+        to {transform:translate(29px,-10px) rotate(1.65deg)}
+      }
+      @keyframes curl {
+        from {transform:translate(17px,-6px) skewX(3deg)}
+        to {transform:translate(-17px,6px) skewX(-3deg)}
+      }
+      @keyframes lift {
+        from {transform:translateY(0)}
+        to {transform:translateY(-18px)}
+      }
       @media (prefers-reduced-motion:reduce) {
-        .surface,.weather,.transit,.direct,.earthshine,.contact {animation:none}
+        .surface,.weather,.transit,.direct,.earthshine,.contact,.gas,.wisps,.eddy {animation:none}
       }
     </style>
+    <mask id="moving-sky" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="460">
+      <image x="0" y="0" width="1120" height="460" href="horizon-stars.jpg"/>
+    </mask>
+    <mask id="cloud-density" maskUnits="userSpaceOnUse" x="-60" y="-50" width="1240" height="560">
+      <image x="-60" y="-50" width="1240" height="560" href="horizon-density.jpg"/>
+    </mask>
     <clipPath id="globe"><circle cx="592" cy="1853" r="1530"/></clipPath>
     <clipPath id="moon-disc"><circle r="23"/></clipPath>
     <radialGradient id="air" gradientUnits="userSpaceOnUse" cx="592" cy="1853" r="1530">
@@ -77,6 +99,16 @@
   </defs>
 
   <image width="1120" height="528" href="horizon.jpg"/>
+  <g mask="url(#moving-sky)">
+    <g class="gas">
+      <image x="-60" y="-50" width="1240" height="560" href="horizon-gas.jpg"/>
+    </g>
+    <g class="eddy">
+      <g class="wisps">
+        <image x="-60" y="-50" width="1240" height="560" href="horizon-dust.jpg" mask="url(#cloud-density)"/>
+      </g>
+    </g>
+  </g>
   <g clip-path="url(#globe)">
     <!-- Offset the 117°E texture meridian to center Xi'an in the opening view. -->
     <g transform="translate(592 1853) rotate(-9.35)">
