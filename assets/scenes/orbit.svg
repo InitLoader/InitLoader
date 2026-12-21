@@ -6,15 +6,20 @@
       .surface {animation:polar 1200s linear infinite}
       .weather {animation:polar 900s linear infinite}
       @keyframes polar {from{transform:rotate(0deg)} to{transform:rotate(-360deg)}}
-      .transit,.direct,.earthshine {animation:48s linear -4s infinite}
+      .transit,.direct,.earthshine,.contact {animation:48s linear -4s infinite}
       .transit {animation-name:crossing}
       .direct {animation-name:sunlight}
       .earthshine {animation-name:phase}
+      .contact {animation-name:proximity}
       /* The Moon passes the sunrise at 7.2 degrees, then sets behind Earth. */
       @keyframes crossing {from{transform:rotate(-40.8deg)} to{transform:rotate(55.2deg)}}
       @keyframes sunlight {
-        0%,46%,54%,100% {opacity:1}
-        48.4%,51.6% {opacity:.59} 49.5%,50.5% {opacity:.19}
+        0%,43%,57%,100% {opacity:1}
+        47%,53% {opacity:.84} 49.5%,50.5% {opacity:.38}
+      }
+      @keyframes proximity {
+        0%,29%,65%,100% {opacity:0}
+        41% {opacity:.65} 46%,53% {opacity:1} 59% {opacity:.42}
       }
       @keyframes phase {
         0%,39% {opacity:1;transform:scaleX(1)}
@@ -23,7 +28,7 @@
         61%,100% {opacity:1;transform:scaleX(-1)}
       }
       @media (prefers-reduced-motion:reduce) {
-        .surface,.weather,.transit,.direct,.earthshine {animation:none}
+        .surface,.weather,.transit,.direct,.earthshine,.contact {animation:none}
       }
     </style>
     <clipPath id="globe"><circle cx="592" cy="1853" r="1530"/></clipPath>
@@ -43,11 +48,24 @@
         <g class="weather"><image x="-1536" y="-1536" width="3072" height="3072" href="weather.jpg"/></g>
       </g>
     </mask>
+    <radialGradient id="penumbra">
+      <stop stop-color="#03081b" stop-opacity=".97"/>
+      <stop offset=".38" stop-color="#03081b" stop-opacity=".74"/>
+      <stop offset=".73" stop-color="#03081b" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#03081b" stop-opacity="0"/>
+    </radialGradient>
+    <!-- One moving shadow attenuates both scattered sunlight and the surface below. -->
+    <g id="moon-shadow" transform="translate(335.5 987)">
+      <g class="transit" transform="rotate(-40.8)">
+        <ellipse class="contact" cy="-644" rx="78" ry="66" opacity="0" fill="url(#penumbra)"/>
+      </g>
+    </g>
     <mask id="lightmap" maskUnits="userSpaceOnUse" x="0" y="178" width="1120" height="320">
       <image x="0" y="178" width="1120" height="320" href="scatter.jpg"/>
+      <use href="#moon-shadow"/>
     </mask>
     <radialGradient id="limb" gradientUnits="userSpaceOnUse" cx="592" cy="1853" r="1548">
-      <stop offset=".9884" stop-color="black"/><stop offset=".993" stop-color="#aaa"/><stop offset="1" stop-color="white"/>
+      <stop offset=".9884" stop-color="black"/><stop offset=".991" stop-color="#aaa"/><stop offset=".995" stop-color="white"/>
     </radialGradient>
     <mask id="sky" maskUnits="userSpaceOnUse" x="0" y="244" width="1120" height="284">
       <rect y="244" width="1120" height="284" fill="url(#limb)"/>
@@ -66,6 +84,7 @@
     <rect y="322" width="1120" height="206" fill="url(#vapor)" mask="url(#wind)"/>
     <rect y="322" width="1120" height="206" fill="url(#air)"/>
   </g>
+  <use href="#moon-shadow" opacity=".62"/>
   <image class="direct" y="178" width="1120" height="320" href="dawn.jpg" mask="url(#lightmap)"/>
   <g mask="url(#sky)">
     <g transform="translate(335.5 987)">

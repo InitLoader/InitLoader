@@ -16,7 +16,7 @@
 
 <p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/languages.svg?v=2" alt="Languages by file size across public repositories, including forks" /></p>
 
-<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/contributions-3d.svg?v=3" alt="Weekly contribution skyline and daily streaks for the past year" /></p>
+<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/contributions-3d.svg?v=4" alt="3D contribution calendar and daily streaks for the past year" /></p>
 
 <a href="https://github.com/InitLoader?tab=repositories"><img width="100%" src="./assets/divider.svg" alt="Explore InitLoader repositories" /></a>
 
