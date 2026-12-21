@@ -1,18 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44" role="img" aria-label="Animated neon divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="168" viewBox="0 0 1120 168" role="img" aria-labelledby="title desc">
+  <title id="title">Explore repositories</title>
+  <desc id="desc">Initialize · Inspect · Understand · Build</desc>
   <defs>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset=".22" stop-color="#22d3ee"/>
-      <stop offset=".5" stop-color="#8b5cf6"/>
-      <stop offset=".78" stop-color="#ec4899"/>
-      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    <clipPath id="frame"><rect width="1120" height="168" rx="20"/></clipPath>
+    <linearGradient id="sky">
+      <stop stop-color="#101938"/><stop offset=".42" stop-color="#080e1e"/>
+      <stop offset=".6" stop-color="#080e1e"/><stop offset="1" stop-color="#161430"/>
     </linearGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="air" gradientUnits="userSpaceOnUse" cx="560" cy="2160" r="2136">
+      <stop offset=".9568" stop-color="#99e5ff"/><stop offset=".958" stop-color="#5eabf8"/>
+      <stop offset=".961" stop-color="#407def" stop-opacity=".77"/><stop offset=".967" stop-color="#4160db" stop-opacity=".43"/>
+      <stop offset=".98" stop-color="#3753c5" stop-opacity=".14"/><stop offset="1" stop-color="#354799" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="night" gradientUnits="userSpaceOnUse" cx="560" cy="2160" r="2044">
+      <stop offset=".973" stop-color="#040712"/><stop offset=".989" stop-color="#080f26"/>
+      <stop offset=".996" stop-color="#12295c"/><stop offset=".999" stop-color="#366ec2"/><stop offset="1" stop-color="#82c7ff"/>
+    </radialGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#fff9ee"/><stop offset=".12" stop-color="#ffdbac" stop-opacity=".93"/>
+      <stop offset=".35" stop-color="#fd9f77" stop-opacity=".52"/><stop offset=".67" stop-color="#c876bf" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#9b6de3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop stop-color="#c8dfff" stop-opacity=".76"/><stop offset=".23" stop-color="#93b5ff" stop-opacity=".21"/>
+      <stop offset="1" stop-color="#8299fe" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".29" stop-color="#fff8db"/><stop offset="1" stop-color="#fff2c2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trail"><stop stop-color="#effaff"/><stop offset="1" stop-color="#7fb5ff" stop-opacity="0"/></linearGradient>
+    <g id="star">
+      <circle r="14" fill="url(#spark)"/>
+      <path fill="currentColor" d="M0-9Q.6-.8 8 0Q.6.8 0 9Q-.6.8-8 0Q-.6-.8 0-9"/>
+      <circle r="1.2" fill="#fff"/>
+    </g>
+    <style>
+      text{font-family:"Segoe UI",Arial,sans-serif;text-anchor:middle}
+      .glint{animation:glint 4.8s ease-in-out infinite alternate}
+      .rise{animation:rise 6s ease-in-out infinite alternate}
+      .meteor{animation:fly 10s linear infinite}
+      @keyframes glint{from{opacity:.4}to{opacity:1}}
+      @keyframes rise{from{opacity:.7}to{opacity:1}}
+      @keyframes fly{0%,18%,100%{opacity:0}0%{transform:translate(86px,-37px)}7%{opacity:.94}18%,100%{transform:translate(-201px,86px)}}
+      @media (prefers-reduced-motion:reduce){.glint,.rise,.meteor{animation:none}}
+    </style>
   </defs>
-  <path d="M40 22h460l20-12h160l20 12h460" fill="none" stroke="url(#line)" stroke-width="1.5" filter="url(#glow)" stroke-dasharray="18 10">
-    <animate attributeName="stroke-dashoffset" from="0" to="-112" dur="4s" repeatCount="indefinite"/>
-  </path>
-  <circle cx="600" cy="10" r="4" fill="#8b5cf6" filter="url(#glow)">
-    <animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"/>
-  </circle>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="168" fill="url(#sky)"/>
+    <rect width="1120" height="168" fill="url(#air)"/>
+    <g stroke-linecap="round" fill="none">
+      <path stroke="#98b6f9" stroke-width="1.2" opacity=".58" d="M8 64h.1M280 48h.1M37 25h.1M191 28h.1M475 9h.1M197 118h.1M76 20h.1M145 108h.1M117 115h.1M781 105h.1M227 109h.1M626 17h.1M28 128h.1M897 79h.1M231 60h.1M188 90h.1M697 7h.1M1032 50h.1M1004 72h.1M87 90h.1M236 12h.1M233 13h.1M322 31h.1M1104 154h.1M244 87h.1M953 40h.1M63 73h.1M980 75h.1M269 110h.1M460 9h.1M985 12h.1M982 16h.1M793 47h.1M848 109h.1M885 78h.1M277 74h.1M98 37h.1M271 103h.1M323 81h.1M1038 106h.1M135 50h.1M785 64h.1M331 58h.1M865 46h.1M870 111h.1M165 54h.1M791 19h.1M79 107h.1M975 33h.1M991 53h.1M289 24h.1M892 85h.1M883 55h.1M318 88h.1M204 54h.1M199 130h.1M1010 78h.1M210 108h.1M351 89h.1M25 77h.1M1101 99h.1M1110 165h.1M877 58h.1M705 19h.1M912 75h.1M143 98h.1M238 52h.1M1095 86h.1M50 36h.1M140 88h.1M66 136h.1M913 30h.1M33 142h.1M979 125h.1M235 114h.1M851 51h.1M278 22h.1M17 80h.1M1044 49h.1M348 72h.1M1023 53h.1M148 80h.1M403 20h.1M350 86h.1M830 17h.1M153 16h.1M910 65h.1M307 44h.1M829 99h.1M412 5h.1M639 6h.1M349 110h.1M21 158h.1M863 9h.1M699 6h.1"/>
+      <path stroke="#dcdeff" stroke-width="1.6" opacity=".8" d="M7 4h.1M192 53h.1M1088 63h.1M219 115h.1M221 8h.1M1088 79h.1M417 13h.1M112 134h.1M407 9h.1M276 80h.1M198 68h.1M538 10h.1M298 11h.1M906 111h.1M1067 128h.1M42 55h.1M1094 5h.1M870 59h.1M910 93h.1M784 115h.1M207 9h.1M6 90h.1M340 96h.1M169 112h.1M4 39h.1M768 70h.1M665 20h.1M220 98h.1M280 34h.1M1005 71h.1M961 55h.1M854 9h.1M208 125h.1M75 145h.1M5 91h.1M797 14h.1"/>
+      <path class="glint" stroke="#fff0d7" stroke-width="2.1" d="M78 89h.1M882 95h.1M241 115h.1M84 96h.1M973 60h.1M1092 6h.1M188 17h.1M837 119h.1M204 117h.1M74 110h.1M1104 161h.1M47 88h.1"/>
+    </g>
+    <use href="#star" class="glint" transform="translate(128 80)" color="#9fdcff"/>
+    <use href="#star" transform="translate(302 53) scale(.6)" color="#ffd8a2"/>
+    <use href="#star" class="glint" style="animation-delay:-3s" transform="translate(851 68) scale(.87)" color="#ffce98"/>
+    <use href="#star" transform="translate(1028 97) scale(.76)" color="#cbb5ff"/>
+    <g transform="translate(271 43)">
+      <g class="meteor" style="animation-delay:-.5s">
+        <path fill="url(#trail)" d="M0-1L99-42L0 1Z"/><circle r="1.6" fill="#fff4e4"/>
+      </g>
+    </g>
+    <g transform="translate(1026 39) scale(.8)">
+      <g class="meteor" style="animation-delay:-5.3s">
+        <path fill="url(#trail)" d="M0-1L99-42L0 1Z"/><circle r="1.6" fill="#fff4e4"/>
+      </g>
+    </g>
+    <ellipse class="rise" cx="560" cy="116" rx="280" ry="43" fill="url(#dawn)"/>
+    <circle cx="560" cy="2160" r="2049" fill="none" stroke="#c1d8ff" stroke-opacity=".32" stroke-width=".65"/>
+    <circle cx="560" cy="2160" r="2044" fill="url(#night)" stroke="#b6edff" stroke-width="1.6"/>
+    <circle cx="560" cy="2160" r="2041" fill="none" stroke="#b8dfff" stroke-opacity=".25" stroke-width=".8"/>
+    <ellipse cx="560" cy="116" rx="144" ry="8" fill="url(#dawn)"/>
+    <ellipse cx="560" cy="116" rx="115" ry="2.3" fill="url(#core)"/>
+    <ellipse class="rise" cx="560" cy="116" rx="28" ry="6" fill="url(#core)"/>
+    <text x="544" y="52" fill="#f3f6ff" font-size="29" font-weight="650">Explore repositories</text>
+    <path d="M696 49l15-15m-14 0h14v14" fill="none" stroke="#ffd39d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="560" y="82" fill="#bac9e9" font-size="19" letter-spacing=".9">Initialize · Inspect · Understand · Build</text>
+  </g>
 </svg>

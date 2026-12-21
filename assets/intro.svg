@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="74" viewBox="0 0 1120 74" role="img" aria-labelledby="title desc">
+  <title id="title">Game Modding · Native Tooling · Reverse Engineering</title>
+  <desc id="desc">Unity / Unreal · C# / C++ / C. Turning curiosity into working systems.</desc>
+  <defs>
+    <linearGradient id="trail">
+      <stop stop-color="#748ccc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#91b9ff"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#ffe4b4"/><stop offset=".22" stop-color="#f5b16a" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ed9068" stop-opacity="0"/>
+    </radialGradient>
+    <g id="wing">
+      <path d="M6 37H165" stroke="url(#trail)" stroke-width="1.4"/>
+      <g class="light"><circle cx="36" cy="37" r="8" fill="url(#flare)"/><circle cx="36" cy="37" r="2.3" fill="#ffdeb3"/></g>
+      <path d="M179 24Q180 36 191 37Q180 38 179 50Q178 38 167 37Q178 36 179 24" fill="#e9ac6b"/>
+    </g>
+    <style>
+      text{font-family:"Segoe UI",Arial,sans-serif;font-size:28px;font-weight:600;text-anchor:middle;fill:#bdd8ff}
+      .line{animation:cycle 15s ease-in-out infinite}
+      .light{animation:pass 5s ease-in-out infinite}
+      @keyframes cycle{0%,30%,100%{opacity:1}31.66%,98.34%{opacity:0}}
+      @keyframes pass{0%,78%,100%{opacity:0}0%{transform:translateX(0)}39%{opacity:1}78%,100%{transform:translateX(131px)}}
+      @media(prefers-color-scheme:light){text{fill:#25487c}}
+      @media(prefers-reduced-motion:reduce){.line,.light{animation:none}}
+    </style>
+  </defs>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(1120) scale(-1 1)"/>
+  <text x="560" y="46" class="line">Game Modding · Native Tooling · Reverse Engineering</text>
+  <text x="560" y="46" class="line" opacity="0" style="animation-delay:-10s">Unity / Unreal · C# / C++ / C</text>
+  <text x="560" y="46" class="line" opacity="0" style="animation-delay:-5s">Turning curiosity into working systems.</text>
+</svg>

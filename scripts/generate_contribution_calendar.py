@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from space_theme import panel
+
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -25,10 +27,10 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 COLORS = {
-    "FIRST_QUARTILE": ("#9be9a8", "#68b77a", "#3b8a50"),
-    "SECOND_QUARTILE": ("#40c463", "#279e47", "#1d6e34"),
-    "THIRD_QUARTILE": ("#30a14e", "#23813e", "#165d2a"),
-    "FOURTH_QUARTILE": ("#216e39", "#18582e", "#104322"),
+    "FIRST_QUARTILE": ("#638bce", "#3e569a", "#293e79"),
+    "SECOND_QUARTILE": ("#8ecfff", "#4a8bdb", "#375aa7"),
+    "THIRD_QUARTILE": ("#c1a4ff", "#8765d6", "#6048a2"),
+    "FOURTH_QUARTILE": ("#ffda9d", "#f49c60", "#ad5d45"),
 }
 
 
@@ -54,7 +56,7 @@ def contribution_days(username: str, token: str, start: datetime, end: datetime)
     }
 
 
-def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int) -> str:
+def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, start: datetime | None = None) -> str:
     counts = [count for count, _ in days]
     peak = max(counts)
     current = best = 0
@@ -63,60 +65,63 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int) -
         best = max(best, current)
     average = sum(counts) / len(counts)
 
-    tiles = []
+    tiles, months = [], []
     for index, (count, level) in enumerate(days, start=first_weekday):
         week, weekday = divmod(index, 7)
-        x = 132 + (week - weekday) * 15
-        y = 104 + (week + weekday) * 8
-        height = max(3, round(61 * count / peak)) if count else 0
+        x = 115 + 18 * week - 9 * weekday
+        y = 131 + 2 * week + 11 * weekday
+        if start is not None:
+            date = start + timedelta(days=index - first_weekday)
+            if date.day == 1 and date.month % 2 and 1 <= week <= 51:
+                months.append(f'<text x="{62 + 18 * week}" y="{232 + 2 * week}">{date:%b}</text>')
+        height = max(4, round(53 * count / peak)) if count else 0
         top = y - height
         if height:
             fill, left, right = COLORS[level]
-            tiles.extend((
-                f'<path fill="{left}" d="M{x - 15} {top + 8}L{x} {top + 16}V{y + 16}L{x - 15} {y + 8}Z"/>',
-                f'<path fill="{right}" d="M{x} {top + 16}L{x + 15} {top + 8}V{y + 8}L{x} {y + 16}Z"/>',
-            ))
+            tiles.append(
+                f'<path fill="{left}" d="M{x - 9} {top + 11}l18 2v{height}l-18 -2Z"/>'
+                f'<path fill="{right}" d="M{x + 9} {top + 13}l9 -11v{height}l-9 11Z"/>'
+            )
         else:
-            fill = "var(--empty)"
-        tiles.append(
-            f'<path class="tile" fill="{fill}" d="M{x} {top}l15 8-15 8-15-8Z"/>'
-        )
+            fill = "#253858"
+        tiles.append(f'<path fill="{fill}" d="M{x} {top}l18 2-9 11-18 -2Z"/>')
+        if count == peak and peak:
+            tiles.append(f'<circle class="pulse" cx="{x + 5}" cy="{top + 6}" r="23" fill="url(#halo)" stroke="none"/>')
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
-  <title id="title">{html.escape(username)} contributions calendar</title>
-  <desc id="desc">An isometric view of the past year of GitHub contributions. Taller blocks indicate more activity.</desc>
-  <style>
-    :root{{--heading:#79c0ff;--label:#adbac7;--value:#e6edf3;--rule:#30363d;--empty:#e6ebf0;--grid:#8c959f}}
-    @media(prefers-color-scheme:light){{:root{{--heading:#0969da;--label:#57606a;--value:#1f2328;--rule:#d0d7de;--empty:#eaeef2}}}}
-    text{{font-family:system-ui,"Segoe UI",sans-serif;fill:var(--label)}}
-    .title,.group-title{{font-weight:650;fill:var(--heading)}}
-    .title{{font-size:32px}}
-    .group-title,.stat-label{{font-size:21px}}
-    .stat-value{{font-size:34px;font-weight:650;font-variant-numeric:tabular-nums;fill:var(--value)}}
-    .stat-unit{{font-size:18px;font-weight:500;fill:var(--label)}}
-    .stat-rule{{fill:none;stroke:var(--rule)}}
-    .tile{{stroke:var(--grid);stroke-opacity:.45;stroke-width:.55;stroke-linejoin:round}}
-  </style>
-  <text class="title" x="28" y="48">Contribution calendar</text>
-  {''.join(tiles)}
-  <g transform="translate(558 87)">
-    <path class="stat-rule" d="M0 15h367 M174 31v111"/>
-    <g>
-      <text class="group-title">Streaks</text>
-      <text class="stat-label" y="43">Current streak</text>
-      <text class="stat-value" y="76">{current}<tspan class="stat-unit" dx="5"> day{'s' if current != 1 else ''}</tspan></text>
-      <text class="stat-label" y="109">Best streak</text>
-      <text class="stat-value" y="142">{best}<tspan class="stat-unit" dx="5"> day{'s' if best != 1 else ''}</tspan></text>
+    metrics = [
+        ("Current streak", f"{current} day{'s' if current != 1 else ''}"),
+        ("Best streak", f"{best} day{'s' if best != 1 else ''}"),
+        ("Daily high", str(peak)),
+        ("Daily average", f"{average:.2f}"),
+    ]
+    stats = "".join(
+        f'<g transform="translate({158 + index * 268} 0)">'
+        f'<text font-size="29" font-weight="650" y="367">{value}</text>'
+        f'<text class="detail" y="395">{label}</text></g>'
+        for index, (label, value) in enumerate(metrics)
+    )
+    body = f'''
+    <defs>
+      <linearGradient id="tail">
+        <stop stop-color="#87baff" stop-opacity="0"/><stop offset="1" stop-color="#fff1d6"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="#6888be" stroke-opacity=".28">
+      <path d="M565 125L639 96L715 113L796 85L851 137L966 116L1049 153"/>
+      <path d="M715 113L763 143L851 137"/>
     </g>
-    <g transform="translate(195 0)">
-      <text class="group-title">Daily activity</text>
-      <text class="stat-label" y="43">Highest in a day</text>
-      <text class="stat-value" y="76">{peak}</text>
-      <text class="stat-label" y="109">Daily average</text>
-      <text class="stat-value" y="142">{average:.2f}</text>
+    <path d="M565 125h.1M715 113h.1M851 137h.1M1049 153h.1" stroke="#96b3e3" stroke-width="4" stroke-linecap="round"/>
+    <path class="pulse" d="M639 96h.1M796 85h.1M763 143h.1M966 116h.1" stroke="#ffe3b6" stroke-width="5" stroke-linecap="round"/>
+    <g class="comet">
+      <path d="M388 126l136 -20" stroke="url(#tail)" stroke-width="2"/>
+      <circle cx="524" cy="106" r="11" fill="url(#halo)"/><circle cx="524" cy="106" r="2.4" fill="white"/>
     </g>
-  </g>
-</svg>'''
+    <g stroke="#0e172a" stroke-width=".85" stroke-linejoin="round">{''.join(tiles)}</g>
+    <g class="detail" text-anchor="middle">{''.join(months)}</g>
+    <path d="M292 344v54M560 344v54M828 344v54" stroke="#394663"/>
+    <g text-anchor="middle">{stats}</g>'''
+    return panel("Contributions", f"{html.escape(username)} · Taller blocks show days with more contributions",
+                 418, f"{sum(counts):,} contributions · Past year", body)
 
 
 def main() -> None:
@@ -132,7 +137,7 @@ def main() -> None:
     first_weekday = (start.weekday() + 1) % 7
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(render_svg(args.username, days, first_weekday), encoding="utf-8")
+    args.output.write_text(render_svg(args.username, days, first_weekday, start), encoding="utf-8")
 
 
 if __name__ == "__main__":

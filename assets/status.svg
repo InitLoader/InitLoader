@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89" height="20" viewBox="0 0 89 20" role="img" aria-label="Building">
+  <style>
+    .orbit{animation:orbit 7s linear infinite}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+  </style>
+  <rect width="89" height="20" rx="3" fill="#28324c"/>
+  <g transform="translate(13 10)">
+    <circle r="5.8" stroke="#a7b8d5" stroke-opacity=".6" stroke-width=".7" fill="none"/>
+    <circle r="3.1" fill="#ffcb90"/>
+    <g class="orbit"><circle cx="5.8" r="1.55" fill="#edf4ff"/></g>
+  </g>
+  <text x="55" y="14" fill="#fff3e3" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">Building</text>
+</svg>

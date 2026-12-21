@@ -3,64 +3,21 @@
 <img src="./assets/black-hole.webp" width="100%" alt="A glowing accretion disk spirals around a black hole among blue and violet stars" />
 
 <a href="https://github.com/InitLoader">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=850&color=65E6FF&center=true&vCenter=true&repeat=true&width=720&height=45&lines=Game+Modding+%E2%80%A2+Native+Tooling+%E2%80%A2+Reverse+Engineering;Unity+%2F+Unreal+%E2%80%A2+C%23+%2F+C%2B%2B+%2F+C;Turning+curiosity+into+working+systems..." alt="Animated introduction" />
+  <img src="./assets/intro.svg" width="100%" alt="Game Modding · Native Tooling · Reverse Engineering" />
 </a>
 
 <p>
-  <img src="https://komarev.com/ghpvc/?username=InitLoader&label=PROFILE%20SIGNAL&color=7c3aed&style=for-the-badge" alt="Profile views" />
-  <a href="https://github.com/InitLoader?tab=followers"><img src="https://img.shields.io/github/followers/InitLoader?label=FOLLOWERS&style=for-the-badge&logo=github&color=0891b2" alt="GitHub followers" /></a>
-  <img src="https://img.shields.io/badge/STATUS-BUILDING-22c55e?style=for-the-badge&logo=statuspage&logoColor=white" alt="Status: building" />
+  <img height="24" src="https://komarev.com/ghpvc/?username=InitLoader&amp;label=Views&amp;color=435c92&amp;style=flat" alt="Profile views" />
+  <a href="https://github.com/InitLoader?tab=followers"><img height="24" src="https://img.shields.io/github/followers/InitLoader?label=Followers&amp;style=flat&amp;logo=github&amp;labelColor=28324c&amp;color=715896" alt="GitHub followers" /></a>
+  <img height="24" src="./assets/status.svg" alt="Status: building" />
 </p>
 
-</div>
+<p><img width="100%" src="./assets/stack.svg" alt="Tech stack: Unity, Unreal, C#, C, C++, Java, Git, Visual Studio, VS Code, Rider, IntelliJ IDEA, MySQL, Windows, GitHub Actions, Ghidra and Cheat Engine" /></p>
 
-## `> stack --load`
+<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/languages.svg" alt="Languages by file size across public repositories, including forks" /></p>
 
-<div align="center">
+<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/output/contributions-3d.svg" alt="Isometric contribution calendar and streaks for the past year" /></p>
 
-<img src="https://skillicons.dev/icons?i=unity,unreal,cs,c,cpp,java,git,visualstudio,vscode,rider,idea,mysql&perline=6&theme=dark" alt="Technology stack: Unity, Unreal, C#, C, C++, Java, Git, Visual Studio, VS Code, Rider, IntelliJ IDEA and MySQL" />
-
-<br /><br />
-
-![Windows](https://img.shields.io/badge/Windows-0b1220?style=flat-square&logo=windows11&logoColor=65e6ff)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-0b1220?style=flat-square&logo=githubactions&logoColor=a78bfa)
-![Ghidra](https://img.shields.io/badge/Ghidra-0b1220?style=flat-square&logo=ghidra&logoColor=ff5370)
-![Cheat Engine](https://img.shields.io/badge/Cheat_Engine-0b1220?style=flat-square&logoColor=22d3ee)
+<a href="https://github.com/InitLoader?tab=repositories"><img width="100%" src="./assets/divider.svg" alt="Explore InitLoader repositories" /></a>
 
 </div>
-
-## `> languages --overview`
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/InitLoader/InitLoader/output/languages.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/InitLoader/InitLoader/output/languages.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/output/languages.svg" alt="Animated overview of languages across InitLoader public repositories" />
-</picture>
-
-</div>
-
-## `> contributions --3d`
-
-<div align="center">
-
-<img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/contributions-3d.svg" alt="Isometric GitHub contribution calendar for the past year" />
-
-</div>
-
-<br />
-
-<div align="center">
-
-<img src="./assets/divider.svg" width="100%" alt="Neon divider" />
-
-<samp>INITIALIZE → INSPECT → UNDERSTAND → BUILD</samp>
-
-<br /><br />
-
-<a href="https://github.com/InitLoader?tab=repositories"><img src="https://img.shields.io/badge/EXPLORE_THE_REPOSITORIES-0d1117?style=for-the-badge&logo=github&logoColor=65e6ff" alt="Explore InitLoader repositories" /></a>
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&section=footer&color=0:06b6d4,50:7c3aed,100:ec4899" alt="Gradient footer" />
