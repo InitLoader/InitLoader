@@ -26,13 +26,27 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 }
 """
 
-COLORS = {
-    "NONE": "#293950",
-    "FIRST_QUARTILE": "#578bc8",
-    "SECOND_QUARTILE": "#83d9fd",
-    "THIRD_QUARTILE": "#ffb369",
-    "FOURTH_QUARTILE": "#ffedb9",
-}
+
+def tower(count: int, peak: int) -> str:
+    if not count:
+        return '<use href="#foundation"/>'
+
+    height = round(122 * count / peak, 2)
+    color = "#ffc079" if count == peak else "#72dafa" if count * 2 >= peak else "#759ff3"
+    beacon = '<circle class="pulse" cy="-2" r="22" fill="url(#halo)"/>' if count == peak else ""
+    return f'''<g fill="{color}">
+      <use href="#foundation"/>
+      <rect x="-8" y="{-height}" width="11.5" height="{height}"/>
+      <rect x="-8" y="{-height}" width="11.5" height="{height}" fill="url(#glass)"/>
+      <rect x="-7" y="{-height}" width="9" height="{height}" fill="url(#windows)"/>
+      <path d="M3.5 0l5-3.5v-{height}l-5 3.5Z"/>
+      <path d="M3.5 0l5-3.5v-{height}l-5 3.5Z" fill="url(#shadow)"/>
+      <g transform="translate(0 {-height})">
+        <path d="M-8 0l5-3.5H8.5L3.5 0Z" stroke="#f2faff" stroke-opacity=".7" stroke-width=".65"/>
+        <path d="M-8 0H3.5L8.5-3.5" fill="none" stroke="#fff" stroke-width="1.2"/>
+        {beacon}
+      </g>
+    </g>'''
 
 
 def contribution_days(username: str, token: str, start: datetime, end: datetime) -> dict[str, tuple[int, str]]:
@@ -66,19 +80,30 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, s
         best = max(best, current)
     average = sum(counts) / len(counts)
 
-    tiles, months = [], []
-    for index, (count, level) in enumerate(days, start=first_weekday):
-        week, weekday = divmod(index, 7)
-        x, y = 86 + 18.75 * week, 99 + 18 * weekday
+    # Keep partial weeks at both ends of GitHub’s Sunday-based calendar.
+    weeks = [0] * ((first_weekday + len(days) + 6) // 7)
+    months = []
+    for offset, count in enumerate(counts):
+        week = (first_weekday + offset) // 7
+        weeks[week] += count
         if start is not None:
-            date = start + timedelta(days=index - first_weekday)
-            if date.day == 1 and week <= 50:
-                months.append(f'<text x="{x:g}" y="86">{date:%b}</text>')
-        color = COLORS[level] if count else COLORS["NONE"]
-        opacity = 1 if count else 0.78
-        tiles.append(f'<rect x="{x:g}" y="{y}" width="15.5" height="15" rx="2.5" fill="{color}" opacity="{opacity}"/>')
-        if count and count == peak:
-            tiles.append(f'<circle class="pulse" cx="{x+7.75:g}" cy="{y+7.5}" r="18" fill="url(#halo)"/>')
+            date = start + timedelta(days=offset)
+            if date.day == 1:
+                months.append(f'<text x="{46 + week * 19.75:g}" y="252">{date:%b}</text>')
+
+    weekly_peak = max(weeks)
+    skyline = []
+    for week, count in enumerate(weeks):
+        dates = ""
+        if start is not None:
+            first = max(0, week * 7 - first_weekday)
+            last = min(len(days) - 1, week * 7 - first_weekday + 6)
+            dates = f"{start + timedelta(days=first):%Y-%m-%d} – {start + timedelta(days=last):%Y-%m-%d} · "
+        skyline.append(
+            f'<g class="week" transform="translate({46 + week * 19.75:g} 220)">'
+            f'<title>{dates}{count} contribution{"s" if count != 1 else ""}</title>'
+            f'{tower(count, weekly_peak)}</g>'
+        )
 
     metrics = [
         ("Current streak", f"{current} day{'s' if current != 1 else ''}"),
@@ -88,61 +113,42 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, s
     ]
     stats = "".join(
         f'<g transform="translate({149 + index * 274} 0)">'
-        f'<text font-size="31" font-weight="600" y="413">{value}</text>'
-        f'<text class="detail" y="442">{label}</text></g>'
+        f'<text font-size="31" font-weight="600" y="473">{value}</text>'
+        f'<text class="detail" y="503">{label}</text></g>'
         for index, (label, value) in enumerate(metrics)
     )
-    legend = "".join(
-        f'<rect x="{914 + i * 20}" y="32" width="16" height="16" rx="3" fill="{color}"/>'
-        for i, color in enumerate(COLORS.values())
-    )
     body = f'''
-    <metadata>Earth Day, Night and Clouds by Solar System Scope, https://www.solarsystemscope.com/textures/
-    CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · projected, relit and composited.</metadata>
     <defs>
-      <style>
-        .satellite{{animation:pass 24s linear infinite}}
-        @keyframes pass{{
-          0%{{transform:rotate(-26deg);opacity:0}}
-          18%{{opacity:.94}}
-          46%{{opacity:.42}}
-          80%{{opacity:1}}
-          100%{{transform:rotate(27deg);opacity:0}}
-        }}
-        @media(prefers-reduced-motion:reduce){{.satellite{{animation:none}}}}
-      </style>
+      <g id="foundation">
+        <path d="M-8 0l5-3.5H8.5L3.5 0Z" fill="#486485"/>
+        <path d="M-8 0H3.5L8.5-3.5v4L3.5 4H-8Z" fill="#1f344e"/>
+        <path d="M-8 0H3.5" stroke="#8aaace" stroke-opacity=".65"/>
+      </g>
+      <linearGradient id="glass" x2="0" y2="1">
+        <stop stop-color="white" stop-opacity=".54"/><stop offset=".19" stop-color="white" stop-opacity="0"/>
+        <stop offset=".67" stop-color="#092345" stop-opacity=".32"/><stop offset="1" stop-color="#04102c" stop-opacity=".71"/>
+      </linearGradient>
+      <linearGradient id="shadow" x2="0" y2="1">
+        <stop stop-color="#12234b" stop-opacity=".34"/><stop offset="1" stop-color="#070e28" stop-opacity=".9"/>
+      </linearGradient>
+      <pattern id="windows" width="3.6" height="5.2" patternUnits="userSpaceOnUse">
+        <path d="M1 1v2" stroke="#f1faff" stroke-width="1.25" stroke-opacity=".44"/>
+      </pattern>
       <linearGradient id="shade" x2="0" y2="1">
-        <stop stop-color="#02060f" stop-opacity="0"/><stop offset=".56" stop-color="#02060f" stop-opacity=".54"/>
+        <stop stop-color="#02060f" stop-opacity="0"/><stop offset=".58" stop-color="#02060f" stop-opacity=".64"/>
         <stop offset="1" stop-color="#02060f" stop-opacity=".9"/>
       </linearGradient>
-      <linearGradient id="night" x2="0" y2="1">
-        <stop stop-color="#060c18" stop-opacity=".15"/><stop offset=".72" stop-color="#060c18" stop-opacity=".48"/>
-        <stop offset="1" stop-color="#060c18" stop-opacity="0"/>
-      </linearGradient>
     </defs>
-    <rect width="1120" height="264" fill="url(#night)"/>
-    <rect y="333" width="1120" height="137" fill="url(#shade)"/>
+    <rect y="392" width="1120" height="136" fill="url(#shade)"/>
     <text class="heading" x="34" y="50">{sum(counts):,} contributions<tspan class="detail" dx="18" font-weight="400">Past year</tspan></text>
-    <text class="detail" x="900" y="47" text-anchor="end">Less</text>
-    {legend}
-    <text class="detail" x="1023" y="47">More</text>
-    <g class="detail">{''.join(months)}
-      <text x="29" y="131">Mon</text><text x="29" y="167">Wed</text><text x="29" y="203">Fri</text>
-    </g>
-    {''.join(tiles)}
-    <g transform="translate(605 1807)">
-      <g class="satellite">
-        <circle cy="-1567" r="7" fill="url(#halo)"/>
-        <circle cy="-1567" r="1.9" fill="white"/>
-      </g>
-    </g>
-    <g class="pulse">
-      <ellipse cx="417" cy="277" rx="186" ry="5" fill="url(#halo)"/>
-      <ellipse cx="417" cy="277" rx="81" ry="49" fill="url(#halo)" opacity=".68"/>
-    </g>
+    <text class="detail" x="1081" y="47" text-anchor="end">Peak week<tspan dx="12" font-weight="600" font-size="24">{weekly_peak}</tspan></text>
+    <path d="M38 94H1081M38 156H1081" stroke="#7fabe0" stroke-opacity=".14" stroke-dasharray="2 6"/>
+    <path d="M38 221H1081" stroke="#8fc0ff" stroke-opacity=".54"/>
+    {''.join(skyline)}
+    <g class="detail" text-anchor="middle">{''.join(months)}</g>
     <g text-anchor="middle">{stats}</g>'''
-    return panel("Contributions", f"{html.escape(username)} · GitHub contributions over the past year",
-                 "horizon", 470, body)
+    return panel("Contributions", f"{html.escape(username)} · Weekly GitHub contributions over the past year and daily streaks",
+                 "orbit.svg", 528, body)
 
 
 def main() -> None:

@@ -1,12 +1,24 @@
 """Embed local scene artwork so GitHub can render each chart as a standalone image."""
 
+import re
 from base64 import b64encode
 from pathlib import Path
 
 
+SCENES = Path(__file__).resolve().parents[1] / "assets" / "scenes"
+
+
+def artwork(scene: str, height: int) -> str:
+    def jpeg(name: str) -> str:
+        return "data:image/jpeg;base64," + b64encode((SCENES / name).read_bytes()).decode("ascii")
+
+    if scene.endswith(".svg"):
+        layers = (SCENES / scene).read_text(encoding="utf-8")
+        return re.sub(r'href="([\w-]+\.jpg)"', lambda m: f'href="{jpeg(m[1])}"', layers)
+    return f'<image width="1120" height="{height}" href="{jpeg(scene + ".jpg")}"/>'
+
+
 def panel(title: str, description: str, scene: str, height: int, body: str) -> str:
-    path = Path(__file__).resolve().parents[1] / "assets" / "scenes" / f"{scene}.jpg"
-    backdrop = b64encode(path.read_bytes()).decode("ascii")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title desc">
   <title id="title">{title}</title>
   <desc id="desc">{description}</desc>
@@ -30,7 +42,7 @@ def panel(title: str, description: str, scene: str, height: int, body: str) -> s
     </style>
   </defs>
   <g clip-path="url(#bounds)">
-    <image width="1120" height="{height}" href="data:image/jpeg;base64,{backdrop}"/>
+    {artwork(scene, height)}
     {body}
   </g>
 </svg>'''
