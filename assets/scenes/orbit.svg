@@ -44,7 +44,7 @@
       <stop offset=".964" stop-color="#a1b8d4"/><stop offset=".99" stop-color="#f6f8ff"/>
     </radialGradient>
     <mask id="wind" maskUnits="userSpaceOnUse" x="0" y="322" width="1120" height="206">
-      <g transform="translate(592 1853)">
+      <g transform="translate(592 1853) rotate(22)">
         <g class="weather"><image x="-1536" y="-1536" width="3072" height="3072" href="weather.jpg"/></g>
       </g>
     </mask>
@@ -78,7 +78,8 @@
 
   <image width="1120" height="528" href="horizon.jpg"/>
   <g clip-path="url(#globe)">
-    <g transform="translate(592 1853)">
+    <!-- Offset the 117°E texture meridian to center Xi'an in the opening view. -->
+    <g transform="translate(592 1853) rotate(-9.35)">
       <g class="surface"><image x="-1536" y="-1536" width="3072" height="3072" href="earth.jpg"/></g>
     </g>
     <rect y="322" width="1120" height="206" fill="url(#vapor)" mask="url(#wind)"/>

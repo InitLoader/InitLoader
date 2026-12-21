@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="314" viewBox="0 0 1120 314">
+  <defs>
+    <style>
+      .gas,.wisps,.eddy {transform-origin:164px 157px}
+      .gas {animation:drift 36s ease-in-out -18s infinite alternate}
+      .wisps {animation:curl 24s ease-in-out -12s infinite alternate}
+      .eddy {animation:lift 24s ease-in-out infinite alternate}
+      @keyframes drift {
+        from {transform:translate(-21px,9px) rotate(-2.4deg)}
+        to {transform:translate(21px,-9px) rotate(2.4deg)}
+      }
+      @keyframes curl {
+        from {transform:translate(10px,-5px) rotate(4deg) skewX(2deg)}
+        to {transform:translate(-10px,5px) rotate(-4deg) skewX(-2deg)}
+      }
+      @keyframes lift {
+        from {transform:translateY(0)}
+        to {transform:translateY(-16px)}
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .gas,.wisps,.eddy {animation:none}
+      }
+    </style>
+    <mask id="moving-sky" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="314">
+      <image width="560" height="314" href="starlight.jpg"/>
+    </mask>
+    <mask id="cloud-density" maskUnits="userSpaceOnUse" x="-60" y="-62" width="680" height="438">
+      <image x="-60" y="-62" width="680" height="438" href="density.jpg"/>
+    </mask>
+  </defs>
+  <image width="1120" height="314" href="eclipse.jpg"/>
+  <g mask="url(#moving-sky)">
+    <g class="gas">
+      <image x="-60" y="-62" width="680" height="438" href="gas.jpg"/>
+    </g>
+    <g class="eddy">
+      <g class="wisps">
+        <image x="-60" y="-62" width="680" height="438" href="filaments.jpg" mask="url(#cloud-density)"/>
+      </g>
+    </g>
+  </g>
+</svg>

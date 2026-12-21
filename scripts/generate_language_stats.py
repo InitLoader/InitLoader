@@ -144,7 +144,7 @@ def render_svg(username: str, totals: dict[str, int], repository_count: int, inc
     </g>
     {''.join(entries)}'''
     return panel("Languages", f"{html.escape(username)} · GitHub Linguist · Public repositories by file size",
-                 "eclipse", 314, body)
+                 "nebula.svg", 314, body)
 
 
 def main() -> None:
