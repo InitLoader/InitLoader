@@ -102,48 +102,49 @@ def render_svg(username: str, totals: dict[str, int], repository_count: int, inc
     if remainder:
         visible.append(("Other", remainder))
 
-    circumference = tau * 86
+    circumference = tau * 111
     offset = 0.0
     segments, entries = [], []
     for index, (language, byte_count) in enumerate(visible):
         fraction = byte_count / total_bytes
         color = language_color(language)
         segments.append(
-            f'<circle r="86" stroke="{color}" stroke-dasharray="{circumference * fraction:.3f} {circumference:.3f}" '
+            f'<circle r="111" stroke="{color}" stroke-dasharray="{circumference * fraction:.3f} {circumference:.3f}" '
             f'stroke-dashoffset="{-offset:.3f}"/>'
         )
         offset += circumference * fraction
 
         column, row = divmod(index, 5)
-        x, y = 358 + column * 382, 106 + row * 46
+        x, y = 353 + column * 389, 100 + row * 45
         entries.append(
             f'<g transform="translate({x} {y})">'
             f'<circle cy="-8" r="7" fill="{color}"/>'
             f'<text class="label" x="21">{html.escape(language)}</text>'
-            f'<text class="value" x="332">{fraction:.2%}</text></g>'
+            f'<text class="value" x="330">{fraction:.2%}</text></g>'
         )
 
     forks = "forks included" if include_forks else "forks excluded"
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     detail = f"{repository_count} repositories · {forks} · {generated}"
     body = f'''
-    <g transform="translate(177 190)">
-      <circle r="115" fill="none" stroke="#6277a6" stroke-dasharray="1 5" stroke-width="4"/>
-      <circle r="104" fill="#091429" stroke="#42547b"/>
-      <g transform="rotate(-90)" fill="none" stroke-width="22">{''.join(segments)}</g>
+    <text class="heading" x="345" y="51">Languages</text>
+    <text class="detail" x="1072" y="49" text-anchor="end">{detail}</text>
+    <g transform="translate(164 157)">
+      <circle r="111" stroke="#090c16" stroke-width="17" stroke-opacity=".72" fill="none"/>
+      <g transform="rotate(-90)" fill="none" stroke-width="11">{''.join(segments)}</g>
       <g class="orbit">
-        <circle cx="115" r="17" fill="url(#halo)"/>
-        <circle cx="115" r="4" fill="#fff6e0"/>
+        <circle cx="125" r="14" fill="url(#halo)"/>
+        <circle cx="125" r="3.3" fill="#fff6e0"/>
       </g>
+      <circle class="pulse" cx="49" cy="-76" r="32" fill="url(#halo)"/>
       <g text-anchor="middle">
-        <text y="1" font-size="26" font-weight="650">{format_size(total_bytes)}</text>
+        <text y="1" font-size="27" font-weight="600">{format_size(total_bytes)}</text>
         <text y="29" class="detail">File size</text>
       </g>
     </g>
-    <path d="M715 80V300" stroke="#394663"/>
     {''.join(entries)}'''
     return panel("Languages", f"{html.escape(username)} · GitHub Linguist · Public repositories by file size",
-                 331, detail, body)
+                 "eclipse", 314, body)
 
 
 def main() -> None:

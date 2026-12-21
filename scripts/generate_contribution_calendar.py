@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an isometric SVG from the GitHub contribution calendar."""
+"""Generate the past year of GitHub contributions above Earth’s horizon."""
 
 from __future__ import annotations
 
@@ -27,10 +27,11 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 COLORS = {
-    "FIRST_QUARTILE": ("#638bce", "#3e569a", "#293e79"),
-    "SECOND_QUARTILE": ("#8ecfff", "#4a8bdb", "#375aa7"),
-    "THIRD_QUARTILE": ("#c1a4ff", "#8765d6", "#6048a2"),
-    "FOURTH_QUARTILE": ("#ffda9d", "#f49c60", "#ad5d45"),
+    "NONE": "#293950",
+    "FIRST_QUARTILE": "#578bc8",
+    "SECOND_QUARTILE": "#83d9fd",
+    "THIRD_QUARTILE": "#ffb369",
+    "FOURTH_QUARTILE": "#ffedb9",
 }
 
 
@@ -68,25 +69,16 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, s
     tiles, months = [], []
     for index, (count, level) in enumerate(days, start=first_weekday):
         week, weekday = divmod(index, 7)
-        x = 115 + 18 * week - 9 * weekday
-        y = 131 + 2 * week + 11 * weekday
+        x, y = 86 + 18.75 * week, 99 + 18 * weekday
         if start is not None:
             date = start + timedelta(days=index - first_weekday)
-            if date.day == 1 and date.month % 2 and 1 <= week <= 51:
-                months.append(f'<text x="{62 + 18 * week}" y="{232 + 2 * week}">{date:%b}</text>')
-        height = max(4, round(53 * count / peak)) if count else 0
-        top = y - height
-        if height:
-            fill, left, right = COLORS[level]
-            tiles.append(
-                f'<path fill="{left}" d="M{x - 9} {top + 11}l18 2v{height}l-18 -2Z"/>'
-                f'<path fill="{right}" d="M{x + 9} {top + 13}l9 -11v{height}l-9 11Z"/>'
-            )
-        else:
-            fill = "#253858"
-        tiles.append(f'<path fill="{fill}" d="M{x} {top}l18 2-9 11-18 -2Z"/>')
-        if count == peak and peak:
-            tiles.append(f'<circle class="pulse" cx="{x + 5}" cy="{top + 6}" r="23" fill="url(#halo)" stroke="none"/>')
+            if date.day == 1 and week <= 50:
+                months.append(f'<text x="{x:g}" y="86">{date:%b}</text>')
+        color = COLORS[level] if count else COLORS["NONE"]
+        opacity = 1 if count else 0.78
+        tiles.append(f'<rect x="{x:g}" y="{y}" width="15.5" height="15" rx="2.5" fill="{color}" opacity="{opacity}"/>')
+        if count and count == peak:
+            tiles.append(f'<circle class="pulse" cx="{x+7.75:g}" cy="{y+7.5}" r="18" fill="url(#halo)"/>')
 
     metrics = [
         ("Current streak", f"{current} day{'s' if current != 1 else ''}"),
@@ -95,33 +87,62 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, s
         ("Daily average", f"{average:.2f}"),
     ]
     stats = "".join(
-        f'<g transform="translate({158 + index * 268} 0)">'
-        f'<text font-size="29" font-weight="650" y="367">{value}</text>'
-        f'<text class="detail" y="395">{label}</text></g>'
+        f'<g transform="translate({149 + index * 274} 0)">'
+        f'<text font-size="31" font-weight="600" y="413">{value}</text>'
+        f'<text class="detail" y="442">{label}</text></g>'
         for index, (label, value) in enumerate(metrics)
     )
+    legend = "".join(
+        f'<rect x="{914 + i * 20}" y="32" width="16" height="16" rx="3" fill="{color}"/>'
+        for i, color in enumerate(COLORS.values())
+    )
     body = f'''
+    <metadata>Earth Day, Night and Clouds by Solar System Scope, https://www.solarsystemscope.com/textures/
+    CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · projected, relit and composited.</metadata>
     <defs>
-      <linearGradient id="tail">
-        <stop stop-color="#87baff" stop-opacity="0"/><stop offset="1" stop-color="#fff1d6"/>
+      <style>
+        .satellite{{animation:pass 24s linear infinite}}
+        @keyframes pass{{
+          0%{{transform:rotate(-26deg);opacity:0}}
+          18%{{opacity:.94}}
+          46%{{opacity:.42}}
+          80%{{opacity:1}}
+          100%{{transform:rotate(27deg);opacity:0}}
+        }}
+        @media(prefers-reduced-motion:reduce){{.satellite{{animation:none}}}}
+      </style>
+      <linearGradient id="shade" x2="0" y2="1">
+        <stop stop-color="#02060f" stop-opacity="0"/><stop offset=".56" stop-color="#02060f" stop-opacity=".54"/>
+        <stop offset="1" stop-color="#02060f" stop-opacity=".9"/>
+      </linearGradient>
+      <linearGradient id="night" x2="0" y2="1">
+        <stop stop-color="#060c18" stop-opacity=".15"/><stop offset=".72" stop-color="#060c18" stop-opacity=".48"/>
+        <stop offset="1" stop-color="#060c18" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <g fill="none" stroke="#6888be" stroke-opacity=".28">
-      <path d="M565 125L639 96L715 113L796 85L851 137L966 116L1049 153"/>
-      <path d="M715 113L763 143L851 137"/>
+    <rect width="1120" height="264" fill="url(#night)"/>
+    <rect y="333" width="1120" height="137" fill="url(#shade)"/>
+    <text class="heading" x="34" y="50">{sum(counts):,} contributions<tspan class="detail" dx="18" font-weight="400">Past year</tspan></text>
+    <text class="detail" x="900" y="47" text-anchor="end">Less</text>
+    {legend}
+    <text class="detail" x="1023" y="47">More</text>
+    <g class="detail">{''.join(months)}
+      <text x="29" y="131">Mon</text><text x="29" y="167">Wed</text><text x="29" y="203">Fri</text>
     </g>
-    <path d="M565 125h.1M715 113h.1M851 137h.1M1049 153h.1" stroke="#96b3e3" stroke-width="4" stroke-linecap="round"/>
-    <path class="pulse" d="M639 96h.1M796 85h.1M763 143h.1M966 116h.1" stroke="#ffe3b6" stroke-width="5" stroke-linecap="round"/>
-    <g class="comet">
-      <path d="M388 126l136 -20" stroke="url(#tail)" stroke-width="2"/>
-      <circle cx="524" cy="106" r="11" fill="url(#halo)"/><circle cx="524" cy="106" r="2.4" fill="white"/>
+    {''.join(tiles)}
+    <g transform="translate(605 1807)">
+      <g class="satellite">
+        <circle cy="-1567" r="7" fill="url(#halo)"/>
+        <circle cy="-1567" r="1.9" fill="white"/>
+      </g>
     </g>
-    <g stroke="#0e172a" stroke-width=".85" stroke-linejoin="round">{''.join(tiles)}</g>
-    <g class="detail" text-anchor="middle">{''.join(months)}</g>
-    <path d="M292 344v54M560 344v54M828 344v54" stroke="#394663"/>
+    <g class="pulse">
+      <ellipse cx="417" cy="277" rx="186" ry="5" fill="url(#halo)"/>
+      <ellipse cx="417" cy="277" rx="81" ry="49" fill="url(#halo)" opacity=".68"/>
+    </g>
     <g text-anchor="middle">{stats}</g>'''
-    return panel("Contributions", f"{html.escape(username)} · Taller blocks show days with more contributions",
-                 418, f"{sum(counts):,} contributions · Past year", body)
+    return panel("Contributions", f"{html.escape(username)} · GitHub contributions over the past year",
+                 "horizon", 470, body)
 
 
 def main() -> None:

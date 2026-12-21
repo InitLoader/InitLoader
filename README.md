@@ -14,9 +14,9 @@
 
 <p><img width="100%" src="./assets/stack.svg" alt="Tech stack: Unity, Unreal, C#, C, C++, Java, Git, Visual Studio, VS Code, Rider, IntelliJ IDEA, MySQL, Windows, GitHub Actions, Ghidra and Cheat Engine" /></p>
 
-<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/languages.svg" alt="Languages by file size across public repositories, including forks" /></p>
+<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/languages.svg?v=2" alt="Languages by file size across public repositories, including forks" /></p>
 
-<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/output/contributions-3d.svg" alt="Isometric contribution calendar and streaks for the past year" /></p>
+<p><img width="100%" src="https://raw.githubusercontent.com/InitLoader/InitLoader/refs/heads/output/contributions-3d.svg?v=2" alt="Contribution calendar and streaks for the past year" /></p>
 
 <a href="https://github.com/InitLoader?tab=repositories"><img width="100%" src="./assets/divider.svg" alt="Explore InitLoader repositories" /></a>
 
