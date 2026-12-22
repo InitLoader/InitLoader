@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/black-hole.webp" width="100%" alt="A glowing accretion disk spirals around a black hole among blue and violet stars" />
+<img src="./assets/black-hole.webp?v=2" width="100%" alt="A glowing accretion disk spirals around a black hole among blue and violet stars" />
 
 <a href="https://github.com/InitLoader">
   <img src="./assets/intro.svg" width="100%" alt="Game Modding · Native Tooling · Reverse Engineering" />
