@@ -129,7 +129,7 @@ def render_svg(username: str, totals: dict[str, int], repository_count: int, inc
     body = f'''
     <text class="heading" x="345" y="51">Languages</text>
     <text class="detail" x="1072" y="49" text-anchor="end">{detail}</text>
-    <g transform="translate(164 157)">
+    <g class="planet" transform="translate(164 157)">
       <circle r="111" stroke="#090c16" stroke-width="17" stroke-opacity=".72" fill="none"/>
       <g transform="rotate(-90)" fill="none" stroke-width="11">{''.join(segments)}</g>
       <g class="orbit">

@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="314" viewBox="0 0 1120 314">
   <defs>
+    <linearGradient id="paper-sky">
+      <stop offset=".23" stop-opacity="0"/><stop offset=".31" stop-opacity=".8"/>
+    </linearGradient>
+    <mask id="feather" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="314">
+      <image width="1120" height="314" href="nebula-alpha.jpg"/>
+      <rect class="paper" display="none" width="1120" height="314" fill="url(#paper-sky)"/>
+    </mask>
     <style>
       .gas,.wisps,.eddy {transform-origin:164px 157px}
       .gas {animation:drift 12s ease-in-out -6s infinite alternate}
@@ -28,14 +35,16 @@
       <image x="-60" y="-62" width="680" height="438" href="density.jpg"/>
     </mask>
   </defs>
-  <image width="1120" height="314" href="eclipse.jpg"/>
-  <g mask="url(#moving-sky)">
-    <g class="gas">
-      <image x="-60" y="-62" width="680" height="438" href="gas.jpg"/>
-    </g>
-    <g class="eddy">
-      <g class="wisps">
-        <image x="-60" y="-62" width="680" height="438" href="filaments.jpg" mask="url(#cloud-density)"/>
+  <g mask="url(#feather)">
+    <image width="1120" height="314" href="eclipse.jpg"/>
+    <g mask="url(#moving-sky)">
+      <g class="gas">
+        <image x="-60" y="-62" width="680" height="438" href="gas.jpg"/>
+      </g>
+      <g class="eddy">
+        <g class="wisps">
+          <image x="-60" y="-62" width="680" height="438" href="filaments.jpg" mask="url(#cloud-density)"/>
+        </g>
       </g>
     </g>
   </g>

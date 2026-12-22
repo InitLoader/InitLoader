@@ -107,12 +107,7 @@ def render_svg(username: str, days: list[tuple[int, str]], first_weekday: int, s
     body = f'''
     <defs>
       <path id="tile" d="M.4 .45l17.4 .65-6.4 11.6-17.4-.65Z"/>
-      <linearGradient id="shade" x2="0" y2="1">
-        <stop stop-color="#02060f" stop-opacity="0"/><stop offset=".58" stop-color="#02060f" stop-opacity=".64"/>
-        <stop offset="1" stop-color="#02060f" stop-opacity=".9"/>
-      </linearGradient>
     </defs>
-    <rect y="392" width="1120" height="136" fill="url(#shade)"/>
     <text class="heading" x="34" y="50">{sum(counts):,} contributions<tspan class="detail" dx="18" font-weight="400">Past year</tspan></text>
     <text class="detail" x="900" y="47" text-anchor="end">Less</text>
     {legend}

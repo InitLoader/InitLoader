@@ -23,7 +23,6 @@ def panel(title: str, description: str, scene: str, height: int, body: str) -> s
   <title id="title">{title}</title>
   <desc id="desc">{description}</desc>
   <defs>
-    <clipPath id="bounds"><rect width="1120" height="{height}" rx="12"/></clipPath>
     <radialGradient id="halo">
       <stop stop-color="#fffbe9"/><stop offset=".21" stop-color="#ffd39a" stop-opacity=".62"/>
       <stop offset="1" stop-color="#ffa464" stop-opacity="0"/>
@@ -39,10 +38,15 @@ def panel(title: str, description: str, scene: str, height: int, body: str) -> s
       @keyframes shine{{from{{opacity:.12}}to{{opacity:.89}}}}
       @keyframes turn{{to{{transform:rotate(360deg)}}}}
       @media(prefers-reduced-motion:reduce){{.pulse,.orbit{{animation:none}}}}
+      @media(prefers-color-scheme:light){{
+        .paper{{display:inline}}
+        .readout text,.readout .detail{{fill:#23324b}}
+        .readout .planet text{{fill:#f1f6ff}}
+      }}
     </style>
   </defs>
-  <g clip-path="url(#bounds)">
-    {artwork(scene, height)}
+  {artwork(scene, height)}
+  <g class="readout">
     {body}
   </g>
 </svg>'''

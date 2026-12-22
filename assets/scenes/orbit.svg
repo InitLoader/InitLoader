@@ -2,6 +2,18 @@
   <metadata>Earth Day, Night, Clouds and Moon by Solar System Scope, https://www.solarsystemscope.com/textures/
   CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · projected onto spheres, relit and composited.</metadata>
   <defs>
+    <linearGradient id="paper-sky" x2="0" y2="1">
+      <stop offset=".16" stop-opacity=".79"/><stop offset=".55" stop-opacity="0"/>
+      <stop offset=".75" stop-opacity="0"/><stop offset=".86" stop-opacity=".86"/>
+    </linearGradient>
+    <mask id="feather" maskUnits="userSpaceOnUse" x="0" y="0" width="1120" height="528">
+      <image width="1120" height="528" href="orbit-alpha.jpg"/>
+      <rect class="paper" display="none" width="1120" height="528" fill="url(#paper-sky)"/>
+    </mask>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#02060f" stop-opacity="0"/><stop offset=".58" stop-color="#02060f" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#02060f" stop-opacity=".9"/>
+    </linearGradient>
     <style>
       .surface {animation:polar 1200s linear infinite}
       .weather {animation:polar 900s linear infinite}
@@ -97,37 +109,39 @@
       <stop offset=".72" stop-color="#010615" stop-opacity="0"/><stop offset="1" stop-color="#010615" stop-opacity=".46"/>
     </linearGradient>
   </defs>
-
-  <image width="1120" height="528" href="horizon.jpg"/>
-  <g mask="url(#moving-sky)">
-    <g class="gas">
-      <image x="-60" y="-50" width="1240" height="560" href="horizon-gas.jpg"/>
-    </g>
-    <g class="eddy">
-      <g class="wisps">
-        <image x="-60" y="-50" width="1240" height="560" href="horizon-dust.jpg" mask="url(#cloud-density)"/>
+  <g mask="url(#feather)">
+    <image width="1120" height="528" href="horizon.jpg"/>
+    <g mask="url(#moving-sky)">
+      <g class="gas">
+        <image x="-60" y="-50" width="1240" height="560" href="horizon-gas.jpg"/>
       </g>
-    </g>
-  </g>
-  <g clip-path="url(#globe)">
-    <!-- Offset the 117°E texture meridian to center Xi'an in the opening view. -->
-    <g transform="translate(592 1853) rotate(-9.35)">
-      <g class="surface"><image x="-1536" y="-1536" width="3072" height="3072" href="earth.jpg"/></g>
-    </g>
-    <rect y="322" width="1120" height="206" fill="url(#vapor)" mask="url(#wind)"/>
-    <rect y="322" width="1120" height="206" fill="url(#air)"/>
-  </g>
-  <use href="#moon-shadow" opacity=".62"/>
-  <image class="direct" y="178" width="1120" height="320" href="dawn.jpg" mask="url(#lightmap)"/>
-  <g mask="url(#sky)">
-    <g transform="translate(335.5 987)">
-      <g class="transit" transform="rotate(-40.8)">
-        <g transform="translate(0 -673)" clip-path="url(#moon-disc)">
-          <circle r="23" fill="#0a1020"/>
-          <image class="earthshine" x="-23" y="-23" width="46" height="46" href="lunar.jpg"/>
+      <g class="eddy">
+        <g class="wisps">
+          <image x="-60" y="-50" width="1240" height="560" href="horizon-dust.jpg" mask="url(#cloud-density)"/>
         </g>
       </g>
     </g>
+    <g clip-path="url(#globe)">
+      <!-- Offset the 117°E texture meridian to center Xi'an in the opening view. -->
+      <g transform="translate(592 1853) rotate(-9.35)">
+        <g class="surface"><image x="-1536" y="-1536" width="3072" height="3072" href="earth.jpg"/></g>
+      </g>
+      <rect y="322" width="1120" height="206" fill="url(#vapor)" mask="url(#wind)"/>
+      <rect y="322" width="1120" height="206" fill="url(#air)"/>
+    </g>
+    <use href="#moon-shadow" opacity=".62"/>
+    <image class="direct" y="178" width="1120" height="320" href="dawn.jpg" mask="url(#lightmap)"/>
+    <g mask="url(#sky)">
+      <g transform="translate(335.5 987)">
+        <g class="transit" transform="rotate(-40.8)">
+          <g transform="translate(0 -673)" clip-path="url(#moon-disc)">
+            <circle r="23" fill="#0a1020"/>
+            <image class="earthshine" x="-23" y="-23" width="46" height="46" href="lunar.jpg"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <rect width="1120" height="528" fill="url(#vignette)"/>
+    <rect y="392" width="1120" height="136" fill="url(#shade)"/>
   </g>
-  <rect width="1120" height="528" fill="url(#vignette)"/>
 </svg>
