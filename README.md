@@ -3,7 +3,11 @@
 <img src="./assets/black-hole.webp?v=2" width="100%" alt="A glowing accretion disk spirals around a black hole among blue and violet stars" />
 
 <a href="https://github.com/InitLoader">
-  <img src="./assets/intro.svg" width="100%" alt="Game Modding · Native Tooling · Reverse Engineering" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/intro.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/intro-light.webp" />
+    <img src="./assets/intro-dark.webp" width="100%" alt="Game Modding · Native Tooling · Reverse Engineering. Unity / Unreal · C# / C++ / C. Turning curiosity into working systems." />
+  </picture>
 </a>
 
 <p>
